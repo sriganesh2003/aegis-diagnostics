@@ -1,0 +1,167 @@
+{
+  "P001": {
+    "name": "Jane Smith",
+    "demographics": {
+      "age": 68,
+      "gender": "Female",
+      "occupation": "Retired Teacher",
+      "location": "Florida, USA"
+    },
+    "history": [
+      "Type 2 Diabetes",
+      "Chronic Bronchitis"
+    ],
+    "previous_medications": [
+      "Metformin 500mg (twice daily)",
+      "Albuterol Inhaler (as needed)"
+    ],
+    "symptoms": [
+      "shortness of breath",
+      "productive cough (greenish mucus)",
+      "mild fever",
+      "fatigue"
+    ],
+    "vitals": {
+      "temperature": 100.8,
+      "heart_rate": 92,
+      "respiratory_rate": 22,
+      "oxygen_saturation": "93% on room air"
+    }
+  },
+  "P002": {
+    "name": "Michael Brown",
+    "demographics": {
+      "age": 12,
+      "gender": "Male",
+      "occupation": "Student",
+      "location": "California, USA"
+    },
+    "history": [
+      "Mild Asthma"
+    ],
+    "previous_medications": [
+      "Fluticasone Inhaler (Daily preventer)"
+    ],
+    "symptoms": [
+      "wheezing",
+      "tight chest",
+      "dry cough"
+    ],
+    "vitals": {
+      "temperature": 98.6,
+      "heart_rate": 80,
+      "respiratory_rate": 26,
+      "oxygen_saturation": "95%"
+    }
+  },
+  "P003": {
+    "name": "David Wilson",
+    "demographics": {
+      "age": 45,
+      "gender": "Male",
+      "occupation": "Software Engineer",
+      "location": "Texas, USA"
+    },
+    "history": [
+      "GERD (Acid Reflux)"
+    ],
+    "previous_medications": [
+      "Omeprazole 20mg (daily)"
+    ],
+    "symptoms": [
+      "sudden crushing chest pain",
+      "pain radiating to left arm",
+      "diaphoresis (heavy sweating)",
+      "nausea"
+    ],
+    "vitals": {
+      "temperature": 98.9,
+      "heart_rate": 110,
+      "blood_pressure": "155/95",
+      "oxygen_saturation": "97%"
+    }
+  },
+  "P005": {
+    "name": "Elena Rostova",
+    "demographics": {
+      "age": 54,
+      "gender": "Female",
+      "occupation": "Librarian",
+      "location": "New York, USA"
+    },
+    "history": [
+      "Chronic Alcohol Abuse",
+      "Hepatitis B"
+    ],
+    "previous_medications": [
+      "Spironolactone 50mg (daily)",
+      "Tenofovir 300mg (daily)"
+    ],
+    "symptoms": [
+      "yellowing of skin and eyes (jaundice)",
+      "abdominal swelling and fluid accumulation (ascites)",
+      "dark tea-colored urine",
+      "persistent itchy skin (pruritus)",
+      "mild confusion and forgetfulness"
+    ],
+    "vitals": {
+      "temperature": 99.1,
+      "heart_rate": 78,
+      "blood_pressure": "110/70",
+      "oxygen_saturation": "98%"
+    }
+  },
+  "P006": {
+    "name": "Sriganesh",
+    "demographics": {
+      "age": 23,
+      "gender": "Male",
+      "occupation": "Student",
+      "location": "Florida, USA"
+    },
+    "history": [
+      "hypertension and hyperlipidemia."
+    ],
+    "previous_medications": [
+      "Lisinopril",
+      "Atorvastatin",
+      "Metformin",
+      "Aspirin"
+    ],
+    "symptoms": [
+      "intermittent chest pain radiating to the left arm",
+      "shortness of breath on exertion"
+    ],
+    "vitals": {
+      "temperature": 98.6,
+      "heart_rate": 82,
+      "blood_pressure": "142/88",
+      "oxygen_saturation": "96%"
+    }
+  },
+  "P007": {
+    "name": "joni",
+    "demographics": {
+      "age": 80,
+      "gender": "Other",
+      "occupation": "street vendor",
+      "location": "India,delhi"
+    },
+    "history": [
+      "NA"
+    ],
+    "previous_medications": [
+      "NA"
+    ],
+    "symptoms": [
+      "pinching pain in the chest",
+      "pain in the left arm"
+    ],
+    "vitals": {
+      "temperature": 98.9,
+      "heart_rate": 92,
+      "blood_pressure": "140/90",
+      "oxygen_saturation": "93%"
+    }
+  }
+}

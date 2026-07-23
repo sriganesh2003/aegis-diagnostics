@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Diagnostic Portal - Hospital AI Assistant</title>
+    <!-- Google Fonts for clean, premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header / Navbar -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="pulse-dot"></span>
+                <h1>AEGIS <span class="sublogo">DIAGNOSTICS</span></h1>
+            </div>
+            <div class="badge">AI CLINICAL ASSISTANT</div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <div class="workspace">
+            <!-- Sidebar: Patient Selector & Database -->
+            <aside class="sidebar card">
+                <div class="sidebar-header">
+                    <h2>Patient Registry</h2>
+                    <p>Select a profile to analyze or edit</p>
+                </div>
+                <div class="patient-search">
+                    <input type="text" id="search-input" placeholder="Search patients by name or ID...">
+                </div>
+                <div class="patient-list" id="patient-list">
+                    <div class="loader-placeholder">Loading patient list...</div>
+                </div>
+                <button class="btn btn-secondary btn-full" id="btn-new-patient">+ Add Custom Patient</button>
+            </aside>
+
+            <!-- Middle Panel: Patient Details Form -->
+            <main class="main-panel">
+                <section class="card border-highlight">
+                    <div class="panel-header">
+                        <h2>Clinical Intake Profile</h2>
+                        <span class="patient-id-badge" id="active-id">New Profile</span>
+                    </div>
+                    
+                    <form id="patient-form" class="patient-form">
+                        <!-- Patient Basic Demographics -->
+                        <div class="form-grid-3">
+                            <div class="form-group">
+                                <label for="name">Patient Name</label>
+                                <input type="text" id="name" required placeholder="e.g. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" required min="0" max="150" placeholder="Years">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="occupation">Occupation</label>
+                                <input type="text" id="occupation" placeholder="e.g. Architect">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" placeholder="e.g. Ohio, USA">
+                            </div>
+                        </div>
+
+                        <!-- Medical History & Meds -->
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="history">Medical History (comma-separated)</label>
+                                <textarea id="history" rows="2" placeholder="e.g. Hypertension, Type 2 Diabetes"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="medications">Previous Medications (comma-separated)</label>
+                                <textarea id="medications" rows="2" placeholder="e.g. Lisinopril 10mg daily, Metformin 500mg"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Symptoms & Vitals -->
+                        <div class="form-group">
+                            <label for="symptoms">Current Presenting Symptoms (comma-separated)</label>
+                            <textarea id="symptoms" rows="2" required placeholder="e.g. shortness of breath, ankle swelling"></textarea>
+                        </div>
+
+                        <div class="vitals-section">
+                            <h3>Presenting Vitals</h3>
+                            <div class="vitals-grid">
+                                <div class="form-group">
+                                    <label for="vital-temp">Temp (°F)</label>
+                                    <input type="text" id="vital-temp" placeholder="98.6">
+                                </div>
+                                <div class="form-group">
+                                    <label for="vital-hr">Heart Rate (BPM)</label>
+                                    <input type="text" id="vital-hr" placeholder="80">
+                                </div>
+                                <div class="form-group">
+                                    <label for="vital-bp">Blood Pressure</label>
+                                    <input type="text" id="vital-bp" placeholder="120/80">
+                                </div>
+                                <div class="form-group">
+                                    <label for="vital-o2">O₂ Saturation (%)</label>
+                                    <input type="text" id="vital-o2" placeholder="98%">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-save hidden" id="btn-save-patient">
+                                <span>💾</span> Save Patient to Database
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-pulse" id="btn-submit">
+                                <span class="btn-text">Generate AI Diagnosis</span>
+                                <span class="btn-icon">⚡</span>
+                            </button>
+                        </div>
+                        <!-- Toast Notification -->
+                        <div class="toast hidden" id="save-toast"></div>
+                    </form>
+                </section>
+            </main>
+
+            <!-- Right Panel: AI Diagnostic Output -->
+            <section class="result-panel card border-glow">
+                <div class="panel-header">
+                    <h2>AI Diagnostic Analysis</h2>
+                    <span class="status-indicator-idle" id="status-badge">Awaiting</span>
+                </div>
+
+                <div class="diagnostic-output" id="output-area">
+                    <!-- Default Screen -->
+                    <div class="idle-state" id="idle-view">
+                        <div class="clinical-icon">🩺</div>
+                        <h3>Ready for Clinical Analysis</h3>
+                        <p>Select a patient profile or input custom clinical parameters, then click the button to trigger the Gemini diagnostic model.</p>
+                    </div>
+
+                    <!-- Loading Screen -->
+                    <div class="loading-state hidden" id="loading-view">
+                        <div class="spinner-scanner">
+                            <div class="scanner-line"></div>
+                        </div>
+                        <h3>Analyzing Patient Metrics</h3>
+                        <p>Processing demographics, medical history, medications, symptoms, and vitals through Gemini 2.5 Flash...</p>
+                    </div>
+
+                    <!-- Error Screen -->
+                    <div class="error-state hidden" id="error-view">
+                        <div class="error-icon">⚠️</div>
+                        <h3>Diagnostic Query Failed</h3>
+                        <p id="error-message">Connection or verification issue.</p>
+                    </div>
+
+                    <!-- Result Screen -->
+                    <div class="result-state hidden" id="result-view">
+                        <!-- Condition Header -->
+                        <div class="condition-card">
+                            <div class="condition-meta">
+                                <span class="result-label">Predicted Condition</span>
+                                <div class="confidence-gauge">
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                        <path class="circle" id="confidence-ring"
+                                            stroke-dasharray="0, 100"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                        <text x="18" y="20.35" class="percentage" id="confidence-value">0%</text>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 id="predicted-condition">Acute Myocardial Infarction</h3>
+                        </div>
+
+                        <!-- Contributing Factors -->
+                        <div class="results-section">
+                            <h4>Contributing Factors</h4>
+                            <ul class="factors-list" id="contributing-factors">
+                                <!-- Dynamic factors list -->
+                            </ul>
+                        </div>
+
+                        <!-- Recommended Action -->
+                        <div class="results-section highlight-box">
+                            <h4>Recommended Action</h4>
+                            <p id="recommended-action">Immediate hospitalization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer disclaimer always shown on right panel -->
+                <div class="disclaimer-footer">
+                    <strong>⚠️ Medical Disclaimer:</strong>
+                    This analysis is generated by an artificial intelligence model and is not a substitute for professional medical expertise, examination, diagnosis, or treatment. Consult a licensed physician for clinical decisions.
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Frontend logic -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
